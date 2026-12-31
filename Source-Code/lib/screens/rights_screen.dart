@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'learning_module_screen.dart';
+
 class RightsScreen extends StatelessWidget {
   const RightsScreen({super.key});
 
@@ -64,6 +66,49 @@ class RightsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
+          Card(
+            color: colors.primaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  Icon(Icons.school_outlined, color: colors.onPrimaryContainer, size: 28),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Interactive Learning Module',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: colors.onPrimaryContainer,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '4 short lessons with a quick knowledge check.',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onPrimaryContainer.withValues(alpha: 0.85),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const LearningModuleScreen(),
+                      ),
+                    ),
+                    child: const Text('Start'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           _SectionCard(
             title: 'Student Rights',
             icon: Icons.verified_user_outlined,
