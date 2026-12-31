@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'flashcards_screen.dart';
 import 'learning_module_screen.dart';
 import 'legal_glossary_screen.dart';
+import 'offline_materials_screen.dart';
 import 'safety_module_screen.dart';
 
 class RightsScreen extends StatefulWidget {
@@ -481,6 +482,48 @@ class _RightsScreenState extends State<RightsScreen> {
                       ),
                     ),
                     child: const Text('Practice'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            color: colors.surfaceContainerHighest.withValues(alpha: 0.6),
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  Icon(Icons.offline_pin_outlined, color: colors.primary, size: 28),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Offline Learning Materials',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Save core rights and safety guides for offline reading.',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.tonal(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const OfflineMaterialsScreen(),
+                      ),
+                    ),
+                    child: const Text('Manage'),
                   ),
                 ],
               ),
