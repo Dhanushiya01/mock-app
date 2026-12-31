@@ -47,3 +47,11 @@ Its newest log, 2026-12-10__22-20-26.log, records the VS Code edits and git add/
 No root-path keylog matched this commit; start the promoted keylogger/Windows copy to populate that folder.
 
 ---
+
+
+## Learna Expansion & Modularization
+- Added Women's Rights, Emergency Helplines (`112`, `181/1091`, `1930`, `1098`, `15100`), Cybercrime Awareness, Education Rights, and Official Government Legal Resources.
+- Added Legal Glossary with Text-to-Speech, Interactive Legal Flashcards, Offline Learning Materials, Daily Legal Awareness Tips, FAQ & Reporting Guide, Bookmarks Management, Profile & Learning History, and Settings.
+- Added persistent Light / Dark mode toggle in `app.dart`.
+- Hardened offline storage JSON parsing and TTS error handling.
+- Extracted shared data modules under `Source-Code/lib/data/` and added unit tests under `Source-Code/test/`.
