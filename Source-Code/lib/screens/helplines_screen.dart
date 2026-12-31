@@ -1,47 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/helplines_data.dart';
+
 class HelplinesScreen extends StatelessWidget {
   const HelplinesScreen({super.key});
-
-  static const _helplines = [
-    (
-      name: 'National Emergency Services',
-      number: '112',
-      description: 'Immediate police, medical, or fire assistance available 24/7.',
-      icon: Icons.emergency_outlined,
-    ),
-    (
-      name: 'Women Helpline (All India)',
-      number: '181',
-      description: '24/7 toll-free support for women facing distress or violence.',
-      icon: Icons.support_agent_outlined,
-    ),
-    (
-      name: 'Women Police Helpline',
-      number: '1091',
-      description: 'Direct police helpline for women safety emergencies.',
-      icon: Icons.local_police_outlined,
-    ),
-    (
-      name: 'Cyber Crime Helpline',
-      number: '1930',
-      description: 'Report online fraud, harassment, cyberbullying, and blackmail.',
-      icon: Icons.security_outlined,
-    ),
-    (
-      name: 'Childline India',
-      number: '1098',
-      description: '24/7 emergency helpline for children in need of care and protection.',
-      icon: Icons.child_care_outlined,
-    ),
-    (
-      name: 'NALSA Free Legal Aid',
-      number: '15100',
-      description: 'National Legal Services Authority helpline for free legal guidance.',
-      icon: Icons.gavel_outlined,
-    ),
-  ];
 
   void _copyNumber(BuildContext context, String name, String number) {
     Clipboard.setData(ClipboardData(text: number));
@@ -85,7 +48,7 @@ class HelplinesScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            for (final item in _helplines)
+            for (final item in kEmergencyHelplines)
               Card(
                 margin: const EdgeInsets.only(bottom: 12),
                 child: ListTile(
