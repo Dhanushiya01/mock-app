@@ -43,6 +43,25 @@ class RightsScreen extends StatelessWidget {
     ),
   ];
 
+  static const _importantLaws = [
+    (
+      title: 'Right to Education (RTE)',
+      description: 'Guarantees free, compulsory, and non-discriminatory access to foundational education.',
+    ),
+    (
+      title: 'Student Privacy & Data Protection (FERPA)',
+      description: 'Protects the confidentiality of student academic records and restricts unauthorized disclosure.',
+    ),
+    (
+      title: 'Accessibility & Accommodations (ADA / Section 504)',
+      description: 'Requires schools and platforms to provide reasonable accommodations for students with disabilities.',
+    ),
+    (
+      title: 'Anti-Discrimination & Safety (Title IX)',
+      description: 'Prohibits discrimination, harassment, and unequal treatment in educational programs.',
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -121,6 +140,13 @@ class RightsScreen extends StatelessWidget {
             icon: Icons.assignment_turned_in_outlined,
             accentColor: colors.tertiary,
             items: _responsibilities,
+          ),
+          const SizedBox(height: 16),
+          _SectionCard(
+            title: 'Important Laws Explained',
+            icon: Icons.gavel_outlined,
+            accentColor: colors.secondary,
+            items: _importantLaws,
           ),
         ],
       ),
