@@ -47,18 +47,22 @@ class RightsScreen extends StatelessWidget {
     (
       title: 'Right to Education (RTE)',
       description: 'Guarantees free, compulsory, and non-discriminatory access to foundational education.',
+      example: 'Example: A public school cannot deny admission to a student based on family income or background.',
     ),
     (
       title: 'Student Privacy & Data Protection (FERPA)',
       description: 'Protects the confidentiality of student academic records and restricts unauthorized disclosure.',
+      example: 'Example: An instructor cannot publicly post your grades using your name or student ID without consent.',
     ),
     (
       title: 'Accessibility & Accommodations (ADA / Section 504)',
       description: 'Requires schools and platforms to provide reasonable accommodations for students with disabilities.',
+      example: 'Example: Providing screen-reader-compatible PDFs, captions on lecture videos, or extra exam time.',
     ),
     (
       title: 'Anti-Discrimination & Safety (Title IX)',
       description: 'Prohibits discrimination, harassment, and unequal treatment in educational programs.',
+      example: 'Example: Ensuring equal funding and opportunities for all students in labs, clubs, and athletics.',
     ),
   ];
 
@@ -146,7 +150,12 @@ class RightsScreen extends StatelessWidget {
             title: 'Important Laws Explained',
             icon: Icons.gavel_outlined,
             accentColor: colors.secondary,
-            items: _importantLaws,
+            items: _importantLaws
+                .map((law) => (
+                      title: law.title,
+                      description: '${law.description}\n${law.example}',
+                    ))
+                .toList(),
           ),
         ],
       ),
