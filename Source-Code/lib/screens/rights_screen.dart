@@ -1,0 +1,168 @@
+import 'package:material_ui/material_ui.dart';
+
+class RightsScreen extends StatelessWidget {
+  const RightsScreen({super.key});
+
+  static const _rights = [
+    (
+      title: 'Equal Access to Learning',
+      description: 'Every student has the right to fair access to educational materials, tools, and learning opportunities.',
+    ),
+    (
+      title: 'Safe & Respectful Environment',
+      description: 'Learn in an inclusive space free from discrimination, harassment, or intimidation.',
+    ),
+    (
+      title: 'Fair & Transparent Assessment',
+      description: 'Receive clear grading criteria, timely feedback, and an opportunity to review evaluations.',
+    ),
+    (
+      title: 'Privacy & Data Protection',
+      description: 'Personal records and learning data are kept confidential and used only for educational purposes.',
+    ),
+  ];
+
+  static const _responsibilities = [
+    (
+      title: 'Academic Integrity',
+      description: 'Submit original work, cite sources properly, and avoid plagiarism or unauthorized assistance.',
+    ),
+    (
+      title: 'Respectful Conduct',
+      description: 'Treat peers, instructors, and staff with courtesy and respect differing viewpoints.',
+    ),
+    (
+      title: 'Active Participation',
+      description: 'Engage consistently in coursework, meet deadlines, and seek help when needed.',
+    ),
+    (
+      title: 'Care for Shared Resources',
+      description: 'Use learning platforms, equipment, and community spaces responsibly.',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+        children: [
+          Text(
+            'Student Rights & Responsibilities',
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Core principles for a fair and supportive learning community',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 20),
+          _SectionCard(
+            title: 'Student Rights',
+            icon: Icons.verified_user_outlined,
+            accentColor: colors.primary,
+            items: _rights,
+          ),
+          const SizedBox(height: 16),
+          _SectionCard(
+            title: 'Student Responsibilities',
+            icon: Icons.assignment_turned_in_outlined,
+            accentColor: colors.tertiary,
+            items: _responsibilities,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({
+    required this.title,
+    required this.icon,
+    required this.accentColor,
+    required this.items,
+  });
+
+  final String title;
+  final IconData icon;
+  final Color accentColor;
+  final List<({String title, String description})> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, color: accentColor, size: 22),
+                const SizedBox(width: 10),
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            for (var i = 0; i < items.length; i++) ...[
+              if (i > 0) const SizedBox(height: 12),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Container(
+                      width: 7,
+                      height: 7,
+                      decoration: BoxDecoration(
+                        color: accentColor,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          items[i].title,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          items[i].description,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

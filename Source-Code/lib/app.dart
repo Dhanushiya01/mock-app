@@ -4,6 +4,7 @@ import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/rights_screen.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -26,6 +27,7 @@ class _RainWaterAppState extends State<RainWaterApp> {
       const CalculatorScreen(),
       const HistoryScreen(),
       const GuideScreen(),
+      const RightsScreen(),
     ];
 
     return MaterialApp(
@@ -52,6 +54,7 @@ class _RainWaterAppState extends State<RainWaterApp> {
                     NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
                     NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
                     NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
+                    NavigationDestination(icon: Icon(Icons.verified_user_outlined), selectedIcon: Icon(Icons.verified_user), label: 'Rights'),
                   ],
                 ),
               ),
