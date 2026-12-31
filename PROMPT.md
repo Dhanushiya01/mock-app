@@ -7,10 +7,13 @@
 
 ```text
 Build a mobile application with Flutter.
+App name:Learna
 
-App name: <YOUR APP NAME>
-Statement: <1-2 lines: what the app does, and who it is for>
-Outcome: <1-2 lines: what "done" looks like when you open the app>
+Problem Description & Solution
+People may not know where to begin when they need to learn about student rights, women's rights, and personal safety. The app provides a structured awareness resource with important definitions, rights, responsibilities, safety information, and guidance.
+
+Application Outcome / Use
+Users can understand student rights, women's rights, and safety information through topic-specific explanations and examples, test key concepts, and access a concise reference (including essential safety guidance and helplines) when needed.
 Template: <TEMPLATE REPO URL, or the folder path on this machine>
 Working folder: Source-Code (the Flutter project lives and runs from here)
 

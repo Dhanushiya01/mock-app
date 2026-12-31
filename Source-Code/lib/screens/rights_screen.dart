@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'learning_module_screen.dart';
+import 'safety_module_screen.dart';
 
 class RightsScreen extends StatefulWidget {
   const RightsScreen({super.key});
@@ -108,6 +109,63 @@ class _RightsScreenState extends State<RightsScreen> {
     ),
   ];
 
+  static const _womensRights = [
+    (
+      title: 'Right to Equality & Non-Discrimination',
+      description: 'Guarantees equal rights, opportunities, and protection from gender-based discrimination in education, work, and public life.',
+    ),
+    (
+      title: 'Right to Education & Equal Opportunity',
+      description: 'Every woman and girl has the right to quality education, scholarships, and participation in academic and leadership roles.',
+    ),
+    (
+      title: 'Right to a Safe & Harassment-Free Space',
+      description: 'Protection against sexual harassment, stalking, and intimidation on campus, online, and in the workplace.',
+    ),
+    (
+      title: 'Right to Legal Support & Privacy',
+      description: 'Access to confidential reporting, legal aid, and protection of personal identity during safety or harassment complaints.',
+    ),
+  ];
+
+  static const _safetyAndHelplines = [
+    (
+      title: 'Emergency Services (112)',
+      description: 'National emergency helpline for immediate police, medical, or fire assistance available 24/7.',
+    ),
+    (
+      title: 'Women Helpline (181 / 1091)',
+      description: '24/7 toll-free helpline for women facing distress, violence, or harassment, offering guidance and emergency support.',
+    ),
+    (
+      title: 'Cyber Crime Helpline (1930)',
+      description: 'Report online harassment, cyberbullying, blackmail, or unauthorized sharing of personal photos or data.',
+    ),
+    (
+      title: 'Personal Safety Tips',
+      description: 'Share live location with trusted contacts, use well-lit routes, keep emergency numbers on speed dial, and document incidents.',
+    ),
+  ];
+
+  static const _cybercrimeAwareness = [
+    (
+      title: 'Recognize Phishing & Scams',
+      description: 'Watch out for urgent messages, fake prize links, or impersonators asking for OTPs, passwords, or bank details.',
+    ),
+    (
+      title: 'Strong Passwords & 2FA',
+      description: 'Use unique passwords for every account and turn on two-factor authentication to block unauthorized logins.',
+    ),
+    (
+      title: 'Protect Privacy & Social Media',
+      description: 'Keep profiles private, limit sharing personal details or live locations publicly, and review app permissions regularly.',
+    ),
+    (
+      title: 'Document & Report Cybercrime',
+      description: 'Take screenshots of abusive messages, fake profiles, or suspicious transactions, block the sender, and report to helpline 1930 or the cybercrime portal.',
+    ),
+  ];
+
   List<({String title, String description})> _filterItems(
     List<({String title, String description})> items,
   ) {
@@ -137,9 +195,15 @@ class _RightsScreenState extends State<RightsScreen> {
               ))
           .toList(),
     );
+    final filteredWomensRights = _filterItems(_womensRights);
+    final filteredSafety = _filterItems(_safetyAndHelplines);
+    final filteredCybercrime = _filterItems(_cybercrimeAwareness);
     final hasResults = filteredRights.isNotEmpty ||
         filteredResponsibilities.isNotEmpty ||
-        filteredLaws.isNotEmpty;
+        filteredLaws.isNotEmpty ||
+        filteredWomensRights.isNotEmpty ||
+        filteredSafety.isNotEmpty ||
+        filteredCybercrime.isNotEmpty;
 
     return SafeArea(
       child: ListView(
@@ -242,6 +306,49 @@ class _RightsScreenState extends State<RightsScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          Card(
+            color: colors.secondaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  Icon(Icons.shield_outlined, color: colors.onSecondaryContainer, size: 28),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Safety Awareness Module',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: colors.onSecondaryContainer,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '4 lessons on digital, campus, and personal safety.',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSecondaryContainer.withValues(alpha: 0.85),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const SafetyModuleScreen(),
+                      ),
+                    ),
+                    child: const Text('Start'),
+                  ),
+                ],
+              ),
+            ),
+          ),
           if (!hasResults) ...[
             const SizedBox(height: 28),
             Center(
@@ -282,6 +389,39 @@ class _RightsScreenState extends State<RightsScreen> {
               icon: Icons.gavel_outlined,
               accentColor: colors.secondary,
               items: filteredLaws,
+              bookmarkedTitles: _bookmarkedTitles,
+              onToggleBookmark: _toggleBookmark,
+            ),
+          ],
+          if (filteredWomensRights.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            _SectionCard(
+              title: "Women's Rights",
+              icon: Icons.diversity_3_outlined,
+              accentColor: colors.primary,
+              items: filteredWomensRights,
+              bookmarkedTitles: _bookmarkedTitles,
+              onToggleBookmark: _toggleBookmark,
+            ),
+          ],
+          if (filteredSafety.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            _SectionCard(
+              title: 'Safety Information & Helplines',
+              icon: Icons.health_and_safety_outlined,
+              accentColor: colors.error,
+              items: filteredSafety,
+              bookmarkedTitles: _bookmarkedTitles,
+              onToggleBookmark: _toggleBookmark,
+            ),
+          ],
+          if (filteredCybercrime.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            _SectionCard(
+              title: 'Cybercrime Awareness & Prevention',
+              icon: Icons.security_outlined,
+              accentColor: colors.secondary,
+              items: filteredCybercrime,
               bookmarkedTitles: _bookmarkedTitles,
               onToggleBookmark: _toggleBookmark,
             ),
