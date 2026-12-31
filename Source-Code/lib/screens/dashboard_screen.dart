@@ -100,6 +100,8 @@ class DashboardScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
+          const _DailyLegalTipCard(),
+          const SizedBox(height: 18),
           Row(
             children: [
               Expanded(
@@ -157,6 +159,111 @@ class DashboardScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _DailyLegalTipCard extends StatefulWidget {
+  const _DailyLegalTipCard();
+
+  @override
+  State<_DailyLegalTipCard> createState() => _DailyLegalTipCardState();
+}
+
+class _DailyLegalTipCardState extends State<_DailyLegalTipCard> {
+  static const _tips = [
+    (
+      category: 'Student Rights',
+      tip: 'Always ask for clear grading criteria before major assignments and review feedback to track your progress.',
+    ),
+    (
+      category: "Women's Rights",
+      tip: 'Every student and employee has the right to a safe, harassment-free environment and confidential reporting.',
+    ),
+    (
+      category: 'Cybercrime & Safety',
+      tip: 'Never share OTPs or passwords over phone or chat. Report online scams or harassment to helpline 1930.',
+    ),
+    (
+      category: 'Education Rights',
+      tip: 'Check if you qualify for scholarships, fee waivers, or reasonable academic accommodations at your institution.',
+    ),
+    (
+      category: 'Personal Safety',
+      tip: 'Keep emergency numbers (112, 181) on speed dial and share your route with a trusted contact when traveling late.',
+    ),
+    (
+      category: 'Privacy',
+      tip: 'Your academic records are confidential. Review app and social media privacy settings regularly.',
+    ),
+    (
+      category: 'Grievance Support',
+      tip: 'If you face unfair treatment or harassment, document dates and screenshots before filing a formal complaint.',
+    ),
+  ];
+
+  late int _index = DateTime.now().day % _tips.length;
+
+  void _nextTip() {
+    setState(() => _index = (_index + 1) % _tips.length);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final current = _tips[_index];
+
+    return Card(
+      color: colors.secondaryContainer.withValues(alpha: 0.7),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.lightbulb_outline,
+                  color: colors.onSecondaryContainer,
+                  size: 20,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Daily Legal Awareness Tip',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colors.onSecondaryContainer,
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: _nextTip,
+                  child: const Text('Next tip'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              current.category.toUpperCase(),
+              style: theme.textTheme.labelSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.8,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              current.tip,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colors.onSecondaryContainer,
+                height: 1.4,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

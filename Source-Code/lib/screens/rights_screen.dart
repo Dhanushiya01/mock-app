@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'learning_module_screen.dart';
+import 'legal_glossary_screen.dart';
 import 'safety_module_screen.dart';
 
 class RightsScreen extends StatefulWidget {
@@ -166,6 +167,52 @@ class _RightsScreenState extends State<RightsScreen> {
     ),
   ];
 
+  static const _educationRights = [
+    (
+      title: 'Right to Free & Compulsory Education',
+      description: 'Children have the right to free, equitable, and accessible primary and foundational education without discrimination.',
+    ),
+    (
+      title: 'Right to Quality & Inclusive Learning',
+      description: 'Every learner deserves qualified instruction, safe classrooms, up-to-date learning materials, and support for diverse needs.',
+    ),
+    (
+      title: 'Right to Financial Aid & Scholarships',
+      description: 'Eligible students can access scholarships, fee waivers, and learning resources regardless of family income or background.',
+    ),
+    (
+      title: 'Right to Fair Grievance Redressal',
+      description: 'Students and parents can raise concerns about admission, fees, grading, or treatment through transparent school grievance channels.',
+    ),
+  ];
+
+  static const _governmentResources = [
+    (
+      title: 'India Code — Official Laws & Acts',
+      description: 'Central and state legislation repository maintained by the Government of India.\nhttps://www.indiacode.nic.in',
+    ),
+    (
+      title: 'National Cyber Crime Reporting Portal',
+      description: 'Report cybercrime, online harassment, and financial fraud (Helpline 1930).\nhttps://cybercrime.gov.in',
+    ),
+    (
+      title: 'National Commission for Women (NCW)',
+      description: "Official portal for women's rights, complaints, and legal support.\nhttps://ncw.nic.in",
+    ),
+    (
+      title: 'NALSA — Free Legal Aid Services',
+      description: 'National Legal Services Authority providing free legal aid and awareness.\nhttps://nalsa.gov.in',
+    ),
+    (
+      title: 'Ministry of Education',
+      description: 'Official information on Right to Education (RTE), policies, and scholarships.\nhttps://www.education.gov.in',
+    ),
+    (
+      title: 'Emergency Response Support System (112)',
+      description: 'National single-number emergency service for police, medical, and fire help.\nhttps://112.gov.in',
+    ),
+  ];
+
   List<({String title, String description})> _filterItems(
     List<({String title, String description})> items,
   ) {
@@ -198,12 +245,16 @@ class _RightsScreenState extends State<RightsScreen> {
     final filteredWomensRights = _filterItems(_womensRights);
     final filteredSafety = _filterItems(_safetyAndHelplines);
     final filteredCybercrime = _filterItems(_cybercrimeAwareness);
+    final filteredEducationRights = _filterItems(_educationRights);
+    final filteredGovResources = _filterItems(_governmentResources);
     final hasResults = filteredRights.isNotEmpty ||
         filteredResponsibilities.isNotEmpty ||
         filteredLaws.isNotEmpty ||
         filteredWomensRights.isNotEmpty ||
         filteredSafety.isNotEmpty ||
-        filteredCybercrime.isNotEmpty;
+        filteredCybercrime.isNotEmpty ||
+        filteredEducationRights.isNotEmpty ||
+        filteredGovResources.isNotEmpty;
 
     return SafeArea(
       child: ListView(
@@ -349,6 +400,48 @@ class _RightsScreenState extends State<RightsScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          Card(
+            color: colors.surfaceContainerHighest.withValues(alpha: 0.6),
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  Icon(Icons.menu_book_outlined, color: colors.primary, size: 28),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Legal Glossary',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Quick definitions for key rights and safety terms.',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.tonal(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const LegalGlossaryScreen(),
+                      ),
+                    ),
+                    child: const Text('Open'),
+                  ),
+                ],
+              ),
+            ),
+          ),
           if (!hasResults) ...[
             const SizedBox(height: 28),
             Center(
@@ -422,6 +515,28 @@ class _RightsScreenState extends State<RightsScreen> {
               icon: Icons.security_outlined,
               accentColor: colors.secondary,
               items: filteredCybercrime,
+              bookmarkedTitles: _bookmarkedTitles,
+              onToggleBookmark: _toggleBookmark,
+            ),
+          ],
+          if (filteredEducationRights.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            _SectionCard(
+              title: 'Education Rights',
+              icon: Icons.school_outlined,
+              accentColor: colors.tertiary,
+              items: filteredEducationRights,
+              bookmarkedTitles: _bookmarkedTitles,
+              onToggleBookmark: _toggleBookmark,
+            ),
+          ],
+          if (filteredGovResources.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            _SectionCard(
+              title: 'Official Government Legal Resources',
+              icon: Icons.account_balance_outlined,
+              accentColor: colors.primary,
+              items: filteredGovResources,
               bookmarkedTitles: _bookmarkedTitles,
               onToggleBookmark: _toggleBookmark,
             ),
