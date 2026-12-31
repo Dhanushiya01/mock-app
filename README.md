@@ -165,3 +165,16 @@ Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-relea
 
 Every milestone is tracked using a two-commit progression workflow.  
 View the full history in [CHANGELOG.md](CHANGELOG.md).
+
+
+## Learna Features
+- Student Rights & Responsibilities, Important Laws with real-world examples
+- Women's Rights & Emergency Helplines (`112`, `181`, `1091`, `1930`, `1098`, `15100`)
+- Cybercrime Awareness & Prevention tips
+- Education Rights & Official Government Legal Resource links
+- Interactive Safety Awareness Module & Legal Flashcards
+- Legal Glossary with Text-to-Speech (`flutter_tts`)
+- Daily Legal Awareness Tips on the Home Dashboard
+- User Profile, Learning History, Saved Bookmarks, FAQ, and Settings
+- Offline Learning Materials with hardened JSON persistence
+- Persistent Light / Dark mode toggle
