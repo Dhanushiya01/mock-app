@@ -2,8 +2,22 @@ import 'package:material_ui/material_ui.dart';
 
 import 'learning_module_screen.dart';
 
-class RightsScreen extends StatelessWidget {
+class RightsScreen extends StatefulWidget {
   const RightsScreen({super.key});
+
+  @override
+  State<RightsScreen> createState() => _RightsScreenState();
+}
+
+class _RightsScreenState extends State<RightsScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   static const _rights = [
     (
@@ -66,10 +80,38 @@ class RightsScreen extends StatelessWidget {
     ),
   ];
 
+  List<({String title, String description})> _filterItems(
+    List<({String title, String description})> items,
+  ) {
+    final q = _query.trim().toLowerCase();
+    if (q.isEmpty) return items;
+    return items
+        .where(
+          (item) =>
+              item.title.toLowerCase().contains(q) ||
+              item.description.toLowerCase().contains(q),
+        )
+        .toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+
+    final filteredRights = _filterItems(_rights);
+    final filteredResponsibilities = _filterItems(_responsibilities);
+    final filteredLaws = _filterItems(
+      _importantLaws
+          .map((law) => (
+                title: law.title,
+                description: '${law.description}\n${law.example}',
+              ))
+          .toList(),
+    );
+    final hasResults = filteredRights.isNotEmpty ||
+        filteredResponsibilities.isNotEmpty ||
+        filteredLaws.isNotEmpty;
 
     return SafeArea(
       child: ListView(
@@ -88,7 +130,35 @@ class RightsScreen extends StatelessWidget {
               color: colors.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _searchController,
+            onChanged: (value) => setState(() => _query = value),
+            decoration: InputDecoration(
+              hintText: 'Search laws, rights, or examples...',
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _query.isNotEmpty
+                  ? IconButton(
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _query = '');
+                      },
+                      icon: const Icon(Icons.close),
+                    )
+                  : null,
+              filled: true,
+              fillColor: colors.surfaceContainerHighest.withValues(alpha: 0.45),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 12,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           Card(
             color: colors.primaryContainer,
             child: Padding(
@@ -131,32 +201,44 @@ class RightsScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 16),
-          _SectionCard(
-            title: 'Student Rights',
-            icon: Icons.verified_user_outlined,
-            accentColor: colors.primary,
-            items: _rights,
-          ),
-          const SizedBox(height: 16),
-          _SectionCard(
-            title: 'Student Responsibilities',
-            icon: Icons.assignment_turned_in_outlined,
-            accentColor: colors.tertiary,
-            items: _responsibilities,
-          ),
-          const SizedBox(height: 16),
-          _SectionCard(
-            title: 'Important Laws Explained',
-            icon: Icons.gavel_outlined,
-            accentColor: colors.secondary,
-            items: _importantLaws
-                .map((law) => (
-                      title: law.title,
-                      description: '${law.description}\n${law.example}',
-                    ))
-                .toList(),
-          ),
+          if (!hasResults) ...[
+            const SizedBox(height: 28),
+            Center(
+              child: Text(
+                'No matching legal information found.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ],
+          if (filteredRights.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            _SectionCard(
+              title: 'Student Rights',
+              icon: Icons.verified_user_outlined,
+              accentColor: colors.primary,
+              items: filteredRights,
+            ),
+          ],
+          if (filteredResponsibilities.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            _SectionCard(
+              title: 'Student Responsibilities',
+              icon: Icons.assignment_turned_in_outlined,
+              accentColor: colors.tertiary,
+              items: filteredResponsibilities,
+            ),
+          ],
+          if (filteredLaws.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            _SectionCard(
+              title: 'Important Laws Explained',
+              icon: Icons.gavel_outlined,
+              accentColor: colors.secondary,
+              items: filteredLaws,
+            ),
+          ],
         ],
       ),
     );
