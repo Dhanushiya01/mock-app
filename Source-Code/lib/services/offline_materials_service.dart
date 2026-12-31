@@ -44,10 +44,18 @@ class OfflineMaterialsService {
   static Future<List<OfflineMaterial>> loadAll() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getStringList(_storageKey) ?? const <String>[];
-    return raw
-        .map((entry) =>
-            OfflineMaterial.fromJson(jsonDecode(entry) as Map<String, dynamic>))
-        .toList();
+    final items = <OfflineMaterial>[];
+    for (final entry in raw) {
+      try {
+        final decoded = jsonDecode(entry);
+        if (decoded is Map<String, dynamic>) {
+          items.add(OfflineMaterial.fromJson(decoded));
+        }
+      } catch (_) {
+        // Skip malformed entries rather than crashing offline access.
+      }
+    }
+    return items;
   }
 
   static Future<void> save(OfflineMaterial material) async {

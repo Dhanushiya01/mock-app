@@ -18,13 +18,23 @@ class TtsService {
   }
 
   Future<void> speak(String text) async {
-    await _ensureInitialized();
-    await _flutterTts.stop();
-    await _flutterTts.speak(text);
+    final cleaned = text.trim();
+    if (cleaned.isEmpty) return;
+    try {
+      await _ensureInitialized();
+      await _flutterTts.stop();
+      await _flutterTts.speak(cleaned);
+    } catch (_) {
+      // Ignore platform TTS errors so the UI remains responsive.
+    }
   }
 
   Future<void> stop() async {
     if (!_initialized) return;
-    await _flutterTts.stop();
+    try {
+      await _flutterTts.stop();
+    } catch (_) {
+      // Ignore platform TTS stop errors.
+    }
   }
 }
