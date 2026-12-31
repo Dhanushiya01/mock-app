@@ -75,11 +75,13 @@ class _QuizScreenState extends State<QuizScreen> {
   int? _selectedIndex;
   int _score = 0;
   bool _finished = false;
+  final List<int?> _answers = List<int?>.filled(_questions.length, null);
 
   void _selectOption(int index) {
     if (_selectedIndex != null) return;
     setState(() {
       _selectedIndex = index;
+      _answers[_currentIndex] = index;
       if (index == _questions[_currentIndex].correctIndex) {
         _score++;
       }
@@ -103,6 +105,7 @@ class _QuizScreenState extends State<QuizScreen> {
       _selectedIndex = null;
       _score = 0;
       _finished = false;
+      _answers.fillRange(0, _answers.length, null);
     });
   }
 
@@ -112,37 +115,56 @@ class _QuizScreenState extends State<QuizScreen> {
     final colors = theme.colorScheme;
 
     if (_finished) {
+      final percent = ((_score / _questions.length) * 100).round();
       return SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircleAvatar(
-                  radius: 38,
-                  backgroundColor: colors.primaryContainer,
-                  child: Icon(Icons.emoji_events_outlined, size: 38, color: colors.primary),
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  'Quiz Complete!',
-                  style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'You scored $_score out of ${_questions.length}.',
-                  style: theme.textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant),
-                ),
-                const SizedBox(height: 24),
-                FilledButton.icon(
-                  onPressed: _retake,
-                  icon: const Icon(Icons.refresh),
-                  label: const Text('Retake Quiz'),
-                ),
-              ],
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
+          children: [
+            Center(
+              child: Column(
+                children: [
+                  CircleAvatar(
+                    radius: 38,
+                    backgroundColor: colors.primaryContainer,
+                    child: Icon(Icons.emoji_events_outlined, size: 38, color: colors.primary),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Quiz Complete!',
+                    style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Score: $_score / ${_questions.length} ($percent%)',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: colors.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton.icon(
+                    onPressed: _retake,
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('Retake Quiz'),
+                  ),
+                ],
+              ),
             ),
-          ),
+            const SizedBox(height: 24),
+            Text(
+              'Answer Review',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 12),
+            for (var i = 0; i < _questions.length; i++) ...[
+              _ReviewCard(
+                index: i,
+                question: _questions[i],
+                selectedIndex: _answers[i],
+              ),
+              const SizedBox(height: 10),
+            ],
+          ],
         ),
       );
     }
@@ -212,14 +234,38 @@ class _QuizScreenState extends State<QuizScreen> {
                   : colors.errorContainer,
               child: Padding(
                 padding: const EdgeInsets.all(14),
-                child: Text(
-                  item.explanation,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: _selectedIndex == item.correctIndex
-                        ? colors.onPrimaryContainer
-                        : colors.onErrorContainer,
-                    fontWeight: FontWeight.w600,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _selectedIndex == item.correctIndex ? 'Correct!' : 'Incorrect',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: _selectedIndex == item.correctIndex
+                            ? colors.onPrimaryContainer
+                            : colors.onErrorContainer,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Correct Answer: ${item.options[item.correctIndex]}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: _selectedIndex == item.correctIndex
+                            ? colors.onPrimaryContainer
+                            : colors.onErrorContainer,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      item.explanation,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: _selectedIndex == item.correctIndex
+                            ? colors.onPrimaryContainer
+                            : colors.onErrorContainer,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -299,6 +345,65 @@ class _QuizOption extends StatelessWidget {
                 size: 20,
               ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ReviewCard extends StatelessWidget {
+  const _ReviewCard({
+    required this.index,
+    required this.question,
+    required this.selectedIndex,
+  });
+
+  final int index;
+  final _QuizQuestion question;
+  final int? selectedIndex;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final isCorrect = selectedIndex == question.correctIndex;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  isCorrect ? Icons.check_circle : Icons.cancel,
+                  color: isCorrect ? colors.primary : colors.error,
+                  size: 18,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Q${index + 1}: ${question.question}',
+                    style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            if (selectedIndex != null && !isCorrect)
+              Text(
+                'Your Answer: ${question.options[selectedIndex!]}',
+                style: theme.textTheme.bodySmall?.copyWith(color: colors.error),
+              ),
+            Text(
+              'Correct Answer: ${question.options[question.correctIndex]}',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colors.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ],
         ),
       ),
