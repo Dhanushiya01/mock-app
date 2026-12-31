@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/daily_tips_data.dart';
 import 'splash_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -172,48 +173,17 @@ class _DailyLegalTipCard extends StatefulWidget {
 }
 
 class _DailyLegalTipCardState extends State<_DailyLegalTipCard> {
-  static const _tips = [
-    (
-      category: 'Student Rights',
-      tip: 'Always ask for clear grading criteria before major assignments and review feedback to track your progress.',
-    ),
-    (
-      category: "Women's Rights",
-      tip: 'Every student and employee has the right to a safe, harassment-free environment and confidential reporting.',
-    ),
-    (
-      category: 'Cybercrime & Safety',
-      tip: 'Never share OTPs or passwords over phone or chat. Report online scams or harassment to helpline 1930.',
-    ),
-    (
-      category: 'Education Rights',
-      tip: 'Check if you qualify for scholarships, fee waivers, or reasonable academic accommodations at your institution.',
-    ),
-    (
-      category: 'Personal Safety',
-      tip: 'Keep emergency numbers (112, 181) on speed dial and share your route with a trusted contact when traveling late.',
-    ),
-    (
-      category: 'Privacy',
-      tip: 'Your academic records are confidential. Review app and social media privacy settings regularly.',
-    ),
-    (
-      category: 'Grievance Support',
-      tip: 'If you face unfair treatment or harassment, document dates and screenshots before filing a formal complaint.',
-    ),
-  ];
-
-  late int _index = DateTime.now().day % _tips.length;
+  late int _index = DateTime.now().day % kDailyLegalTips.length;
 
   void _nextTip() {
-    setState(() => _index = (_index + 1) % _tips.length);
+    setState(() => _index = (_index + 1) % kDailyLegalTips.length);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final current = _tips[_index];
+    final current = kDailyLegalTips[_index];
 
     return Card(
       color: colors.secondaryContainer.withValues(alpha: 0.7),
