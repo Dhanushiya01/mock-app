@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'flashcards_screen.dart';
 import 'learning_module_screen.dart';
 import 'legal_glossary_screen.dart';
 import 'safety_module_screen.dart';
@@ -437,6 +438,49 @@ class _RightsScreenState extends State<RightsScreen> {
                       ),
                     ),
                     child: const Text('Open'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            color: colors.tertiaryContainer.withValues(alpha: 0.7),
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  Icon(Icons.style_outlined, color: colors.onTertiaryContainer, size: 28),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Legal Flashcards',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: colors.onTertiaryContainer,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Tap-to-flip cards to practice key legal terms.',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onTertiaryContainer.withValues(alpha: 0.85),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.tonal(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const FlashcardsScreen(),
+                      ),
+                    ),
+                    child: const Text('Practice'),
                   ),
                 ],
               ),
