@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'learning_module_screen.dart';
 
@@ -10,8 +11,35 @@ class RightsScreen extends StatefulWidget {
 }
 
 class _RightsScreenState extends State<RightsScreen> {
+  static const _bookmarksKey = 'bookmarked_legal_topics';
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
+  bool _showBookmarkedOnly = false;
+  Set<String> _bookmarkedTitles = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBookmarks();
+  }
+
+  Future<void> _loadBookmarks() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getStringList(_bookmarksKey) ?? const <String>[];
+    if (mounted) {
+      setState(() => _bookmarkedTitles = saved.toSet());
+    }
+  }
+
+  Future<void> _toggleBookmark(String title) async {
+    final updated = Set<String>.from(_bookmarkedTitles);
+    if (!updated.add(title)) {
+      updated.remove(title);
+    }
+    setState(() => _bookmarkedTitles = updated);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_bookmarksKey, updated.toList());
+  }
 
   @override
   void dispose() {
@@ -84,14 +112,14 @@ class _RightsScreenState extends State<RightsScreen> {
     List<({String title, String description})> items,
   ) {
     final q = _query.trim().toLowerCase();
-    if (q.isEmpty) return items;
-    return items
-        .where(
-          (item) =>
-              item.title.toLowerCase().contains(q) ||
-              item.description.toLowerCase().contains(q),
-        )
-        .toList();
+    return items.where((item) {
+      if (_showBookmarkedOnly && !_bookmarkedTitles.contains(item.title)) {
+        return false;
+      }
+      if (q.isEmpty) return true;
+      return item.title.toLowerCase().contains(q) ||
+          item.description.toLowerCase().contains(q);
+    }).toList();
   }
 
   @override
@@ -158,6 +186,19 @@ class _RightsScreenState extends State<RightsScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilterChip(
+              selected: _showBookmarkedOnly,
+              onSelected: (selected) => setState(() => _showBookmarkedOnly = selected),
+              avatar: Icon(
+                _showBookmarkedOnly ? Icons.bookmark : Icons.bookmark_border,
+                size: 18,
+              ),
+              label: Text('Bookmarked (${_bookmarkedTitles.length})'),
+            ),
+          ),
           const SizedBox(height: 16),
           Card(
             color: colors.primaryContainer,
@@ -219,6 +260,8 @@ class _RightsScreenState extends State<RightsScreen> {
               icon: Icons.verified_user_outlined,
               accentColor: colors.primary,
               items: filteredRights,
+              bookmarkedTitles: _bookmarkedTitles,
+              onToggleBookmark: _toggleBookmark,
             ),
           ],
           if (filteredResponsibilities.isNotEmpty) ...[
@@ -228,6 +271,8 @@ class _RightsScreenState extends State<RightsScreen> {
               icon: Icons.assignment_turned_in_outlined,
               accentColor: colors.tertiary,
               items: filteredResponsibilities,
+              bookmarkedTitles: _bookmarkedTitles,
+              onToggleBookmark: _toggleBookmark,
             ),
           ],
           if (filteredLaws.isNotEmpty) ...[
@@ -237,6 +282,8 @@ class _RightsScreenState extends State<RightsScreen> {
               icon: Icons.gavel_outlined,
               accentColor: colors.secondary,
               items: filteredLaws,
+              bookmarkedTitles: _bookmarkedTitles,
+              onToggleBookmark: _toggleBookmark,
             ),
           ],
         ],
@@ -251,12 +298,16 @@ class _SectionCard extends StatelessWidget {
     required this.icon,
     required this.accentColor,
     required this.items,
+    required this.bookmarkedTitles,
+    required this.onToggleBookmark,
   });
 
   final String title;
   final IconData icon;
   final Color accentColor;
   final List<({String title, String description})> items;
+  final Set<String> bookmarkedTitles;
+  final ValueChanged<String> onToggleBookmark;
 
   @override
   Widget build(BuildContext context) {
@@ -317,6 +368,21 @@ class _SectionCard extends StatelessWidget {
                           ),
                         ),
                       ],
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => onToggleBookmark(items[i].title),
+                    tooltip: bookmarkedTitles.contains(items[i].title)
+                        ? 'Remove bookmark'
+                        : 'Save bookmark',
+                    icon: Icon(
+                      bookmarkedTitles.contains(items[i].title)
+                          ? Icons.bookmark
+                          : Icons.bookmark_border,
+                      color: bookmarkedTitles.contains(items[i].title)
+                          ? accentColor
+                          : colors.onSurfaceVariant,
+                      size: 20,
                     ),
                   ),
                 ],
